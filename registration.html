@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Registration Page</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+       <div class = "header">
+         <img src="logo.png" alt="Zakat Logo">
+         <h1>AMANAH-ZAKAT CARE</h1>
+    </div>
+
+        <nav class="navbar">
+        
+        <a href="about.html">About Us</a>
+        <a href="registration.html">Registration</a>
+         <a href="homepage.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+       
+
+    </nav>
+<br><br><br><br>
+
+       
+
+       
+<div class="registration">
+    <form action="allphp/registration.php" method="post">
+        <table>
+            <tr>
+                <td>
+                    <label>Full Name:</label>
+                </td>
+                <td>
+                    <input type="text" name="fullName">
+                </td>
+                 <td>
+                    <label>User Name:</label>
+                </td>
+                <td>
+                    <input type="text" name="username"> 
+                </td>
+                </tr>
+            
+
+            <tr>
+                <td>
+                    <label>Password:</label>
+                </td>
+                <td>
+                    <input type="password" name="password">
+                </td>
+           
+
+            
+                <td>
+                    <label>Retype Password:</label>
+                    </td>
+                <td>   
+                    <input type="password" name="retypePassword">
+                </td>
+            </tr>
+
+           
+
+            <tr>
+                <td>
+                    <label>NID:</label>
+                </td>
+                <td>
+                    <input type="text" name="nid">
+                </td>
+                 <td>
+                    <label>PHONE:</label>
+                </td>
+                <td>
+                    <input type="text" name="phone">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label>Father's Name:</label>
+                </td>
+                <td>
+                    <input type="text" name="fathersName">
+                </td>
+           
+                <td>
+                    <label>Mother's Name:</label>
+                </td>
+                <td>
+                    <input type="text" name="mothersName">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label>Date of Birth:</label>
+                </td>
+                <td>
+                    <input type="date" name="dob">
+                </td>
+                <td>
+                    <label>Email:</label>
+                </td>
+                <td>
+                    <input type="email" name="email"> 
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label>Permanent Address:</label>
+                </td>
+                <td>
+                    <input type="text" name="permanentAddress">
+                </td>
+           
+                <td>
+                    <label>Present Address:</label>
+                </td>
+                <td>
+                      <input type="text" name="presentAddress">
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" align="center">
+                      <input type="submit" value="Register">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+<div class ="backbutton">
+    <a href="login.html"><button>Back</button></a>
+</div>
+<div class ="signupbutton">   
+    <a href="beneficiary.html"><button>Sign up?</button></a>
+</div>
+<script src="script.js"></script>
+
+       
+
+    
+
+    </body>
+</html>

@@ -1,0 +1,121 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color:white;
+    height: 60px;
+}
+
+.header img {
+    width: 40px;
+    height: 40px;
+}
+
+.header h1 {
+    color:#006666;
+    font-size: 40px;
+    font-family: georgia, serif;
+}
+body {
+    background-color: #00ffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    background-color: white;
+    padding: 10px;
+    margin-top: 20px;
+}
+.navbar a {
+    text-decoration: none;
+    color: #006666;
+    font-size: 20px;
+    font-family: georgia, serif;
+}.navbar a:hover {
+    color: #00ffff;
+}
+.Mytable {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    margin: 50px auto 0;
+    border-radius: 15px;
+}
+
+.Mytable td {
+   
+    text-align: center;
+    color: #006666;
+    font-size: 20px;
+    font-family: Georgia, serif;
+}
+.welcome-text {
+    text-align: center;
+    color: #006666;
+    font-size: 60px;
+    font-family: Georgia, serif;
+
+}
+.login {
+    background-color: white;
+    width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.login-username,
+.login-password,
+.login-category {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.login-username label,
+.login-password label,
+.login-category label {
+    width: 150px;
+    text-align: right;
+    margin-right: 15px;
+    color: #006666;
+    font-size: 18px;
+}
+
+.login-username input,
+.login-password input,
+.login-category select {
+    width: 220px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.login-button {
+    text-align: center;
+}
+
+.login-button button {
+    margin:0 auto;
+    width: 200px;
+    padding: 10px;
+    background-color: #0000ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 25px;
+}
+.forgetpass{
+    text-align: center;
+    margin-top: 10px;
+    font-size: 30px;
+}
