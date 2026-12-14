@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard</title>
+    <link rel="stylesheet" href="../CSS/register_as_donor.css">
+</head>
+
+<body class="theme-donor">
+
+    <aside class="sidebar">
+
+        <h2>Digital Zakat & Charity</h2>
+        <div class="role">Donor Panel</div>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#donate">Donate Now</a>
+        <a href="#calculator">Zakat Calculator</a>
+        <a href="#history">Donation History</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#">Profile</a>
+        <a href="#">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>Welcome, Donor</h1>
+
+            <div class="user">
+                <div class="avatar">D</div>
+                <span>donor@example.com</span>
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="label">Total Donated</div>
+                <div class="value green">৳ 45,000</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Zakat Paid</div>
+                <div class="value">৳ 30,000</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Sadaqah</div>
+                <div class="value">৳ 15,000</div>
+            </div>
+
+            <div class="card">
+                <div class="label">People Helped</div>
+                <div class="value">18</div>
+            </div>
+
+        </div>
+
+        <div class="grid2">
+
+            <div class="panel" id="donate">
+
+                <h3>Make a Donation</h3>
+
+                <form id="donorForm" onsubmit="return validateDonor()">
+
+                    <label>Full Name</label>
+                    <input type="text" id="donorName" placeholder="Enter your name">
+                    <span class="error" id="nameError"></span>
+
+                    <label>Email</label>
+                    <input type="text" id="donorEmail" placeholder="Enter your email">
+                    <span class="error" id="emailError"></span>
+
+                    <label>Phone</label>
+                    <input type="text" id="donorPhone" placeholder="017XXXXXXXX">
+                    <span class="error" id="phoneError"></span>
+
+                    <label>Donation Type</label>
+                    <select id="donationType">
+                        <option>Select type</option>
+                        <option>Zakat</option>
+                        <option>Sadaqah</option>
+                        <option>Fitra</option>
+                        <option>General Charity</option>
+                    </select>
+                    <span class="error" id="typeError"></span>
+
+                    <label>Amount (BDT)</label>
+                    <input type="number" id="donationAmount" placeholder="Enter amount">
+                    <span class="error" id="amountError"></span>
+
+                    <label>Payment Method</label>
+                    <select>
+                        <option>Select method</option>
+                        <option>bKash</option>
+                        <option>Nagad</option>
+                        <option>Bank Card</option>
+                    </select>
+
+                    <label>Choose Beneficiary</label>
+                    <select>
+                        <option>Auto-assign</option>
+                        <option>Medical Aid Fund</option>
+                        <option>Education Fund</option>
+                        <option>Food Relief</option>
+                    </select>
+
+                    <button class="btn" type="submit">Donate</button>
+
+                </form>
+
+                <div id="formMessage"></div>
+
+            </div>
+
+            <div class="panel" id="calculator">
+
+                <h3>Zakat Calculator</h3>
+
+                <label>Cash & Savings (BDT)</label>
+                <input type="number" id="cash">
+
+                <label>Gold & Silver Value (BDT)</label>
+                <input type="number" id="gold">
+
+                <label>Business / Investments (BDT)</label>
+                <input type="number" id="biz">
+
+                <label>Debts (BDT)</label>
+                <input type="number" id="debt">
+
+                <button class="btn" onclick="calculateZakat()">
+                    Calculate (2.5%)
+                </button>
+
+                <div class="result" id="zakatResult"></div>
+
+            </div>
+
+        </div>
+
+        <div class="panel" id="history">
+
+            <h3>Donation History</h3>
+
+            <table>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>2026-11-02</td>
+                    <td>Zakat</td>
+                    <td>৳ 10,000</td>
+                    <td>bKash</td>
+                    <td><span class="badge ok">Distributed</span></td>
+                </tr>
+
+                <tr>
+                    <td>2026-10-15</td>
+                    <td>Sadaqah</td>
+                    <td>৳ 5,000</td>
+                    <td>Nagad</td>
+                    <td><span class="badge ok">Distributed</span></td>
+                </tr>
+
+                <tr>
+                    <td>2026-09-28</td>
+                    <td>Zakat</td>
+                    <td>৳ 20,000</td>
+                    <td>Bank Card</td>
+                    <td><span class="badge wait">Processing</span></td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="panel" id="campaigns">
+
+            <h3>Active Campaigns</h3>
+
+            <p>Flood Relief Fund – ৳ 320,000 of ৳ 500,000</p>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+            <p>Orphan Education Support – ৳ 90,000 of ৳ 200,000</p>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../JS/donor_validation.js"></script>
+
+</body>
+</html>

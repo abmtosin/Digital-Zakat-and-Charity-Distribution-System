@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficiary Dashboard</title>
+    <link rel="stylesheet" href="../CSS/register_as_benificiary.css">
+</head>
+
+<body class="theme-beneficiary">
+
+    <aside class="sidebar">
+
+        <h2>Digital Zakat & Charity</h2>
+
+        <div class="role">Beneficiary Panel</div>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#apply">Apply for Help</a>
+        <a href="#status">Application Status</a>
+        <a href="#received">Aid Received</a>
+        <a href="#profile">My Profile</a>
+        <a href="#">Logout</a>
+
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <h1>Welcome, Beneficiary</h1>
+
+            <div class="user">
+                <div class="avatar">B</div>
+                <span>beneficiary@example.com</span>
+            </div>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="label">Account Status</div>
+                <div class="value">
+                    <span class="badge ok">Verified</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="label">Total Aid Received</div>
+                <div class="value green">৳ 18,000</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Active Requests</div>
+                <div class="value">1</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Family Members</div>
+                <div class="value">5</div>
+            </div>
+
+        </div>
+
+        <div class="panel" id="status">
+
+            <h3>Current Application Status</h3>
+
+            <p>Request: Medical Help – ৳ 10,000</p>
+
+            <div class="steps">
+
+                <div class="step done">1. Submitted</div>
+                <div class="step done">2. Under Review</div>
+                <div class="step">3. Approved</div>
+                <div class="step">4. Funds Sent</div>
+
+            </div>
+
+        </div>
+
+        <div class="grid2">
+
+            <div class="panel" id="apply">
+
+                <h3>Apply for Help</h3>
+
+                <form id="beneficiaryForm" onsubmit="return validateBeneficiary()">
+
+                    <label>Type of Help</label>
+                    <select id="helpType">
+                        <option>Select type</option>
+                        <option>Food</option>
+                        <option>Medical</option>
+                        <option>Education</option>
+                        <option>Shelter</option>
+                        <option>Other</option>
+                    </select>
+                    <span class="error" id="helpTypeError"></span>
+
+                    <label>NID Number</label>
+                    <input type="text" id="nid" placeholder="10, 13 or 17 digits">
+                    <span class="error" id="nidError"></span>
+
+                    <label>Amount Needed (BDT)</label>
+                    <input type="number" id="helpAmount" placeholder="Enter amount">
+                    <span class="error" id="helpAmountError"></span>
+
+                    <label>Reason</label>
+                    <textarea id="helpReason" rows="4" placeholder="Explain your situation"></textarea>
+                    <span class="error" id="reasonError"></span>
+
+                    <label>Supporting Document</label>
+                    <input type="file" id="helpFile" accept=".pdf,.jpg,.jpeg,.png">
+                    <span class="error" id="fileError"></span>
+
+                    <button class="btn" type="submit">Submit Request</button>
+
+                </form>
+
+                <div id="formMessage"></div>
+
+            </div>
+
+            <div class="panel" id="profile">
+
+                <h3>My Profile</h3>
+
+                <table>
+
+                    <tr>
+                        <th>Name</th>
+                        <td>Rahima Begum</td>
+                    </tr>
+
+                    <tr>
+                        <th>NID</th>
+                        <td>1990xxxxxx</td>
+                    </tr>
+
+                    <tr>
+                        <th>Phone</th>
+                        <td>01XXXXXXXXX</td>
+                    </tr>
+
+                    <tr>
+                        <th>Monthly Income</th>
+                        <td>৳ 6,000</td>
+                    </tr>
+
+                    <tr>
+                        <th>Address</th>
+                        <td>Mirpur, Dhaka</td>
+                    </tr>
+
+                </table>
+
+                <button class="btn outline">
+                    Edit Profile
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="panel" id="received">
+
+            <h3>Aid Received</h3>
+
+            <table>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>2026-10-20</td>
+                    <td>Food</td>
+                    <td>৳ 5,000</td>
+                    <td>Zakat Fund</td>
+                    <td>
+                        <span class="badge ok">Received</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2026-09-05</td>
+                    <td>Education</td>
+                    <td>৳ 8,000</td>
+                    <td>Sadaqah Fund</td>
+                    <td>
+                        <span class="badge ok">Received</span>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="../JS/beneficiary_validation.js"></script>
+</body>
+</html>

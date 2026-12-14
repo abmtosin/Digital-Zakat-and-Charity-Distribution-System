@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../CSS/register_as_admin.css">
+</head>
+
+<body class="theme-admin">
+
+    <aside class="sidebar">
+        <h2>Digital Zakat & Charity</h2>
+        <div class="role">Admin Panel</div>
+
+        <a href="#" class="active">Dashboard</a>
+        <a href="#approvals">Beneficiary Approvals</a>
+        <a href="#donations">Donations</a>
+        <a href="#distribution">Distribute Funds</a>
+        <a href="#users">Manage Users</a>
+        <a href="#">Reports</a>
+        <a href="#">Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <h1>Admin Dashboard</h1>
+            <div class="user">
+                <div class="avatar">A</div>
+                <span>admin@example.com</span>
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="label">Total Donors</div>
+                <div class="value">256</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Beneficiaries</div>
+                <div class="value">410</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Funds Collected</div>
+                <div class="value green">৳ 12.4M</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Pending Approvals</div>
+                <div class="value">3</div>
+            </div>
+
+        </div>
+
+        <div class="panel" id="approvals">
+
+            <h3>Pending Beneficiary Verification</h3>
+
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>NID</th>
+                    <th>Need</th>
+                    <th>Income</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>Rahima Begum</td>
+                    <td>1990xxxxxx</td>
+                    <td>Medical</td>
+                    <td>৳ 6,000</td>
+                    <td>
+                        <button class="btn sm">Approve</button>
+                        <button class="btn sm red">Reject</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Karim Uddin</td>
+                    <td>1985xxxxxx</td>
+                    <td>Food</td>
+                    <td>৳ 4,500</td>
+                    <td>
+                        <button class="btn sm">Approve</button>
+                        <button class="btn sm red">Reject</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Salma Khatun</td>
+                    <td>1992xxxxxx</td>
+                    <td>Education</td>
+                    <td>৳ 8,000</td>
+                    <td>
+                        <button class="btn sm">Approve</button>
+                        <button class="btn sm red">Reject</button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="grid2">
+
+            <div class="panel" id="donations">
+
+                <h3>Recent Donations</h3>
+
+                <table>
+                    <tr>
+                        <th>Donor</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+
+                    <tr>
+                        <td>Abdul Hakim</td>
+                        <td>Zakat</td>
+                        <td>৳ 10,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>Nusrat Jahan</td>
+                        <td>Sadaqah</td>
+                        <td>৳ 2,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tanvir Ahmed</td>
+                        <td>Fitra</td>
+                        <td>৳ 1,200</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="panel" id="distribution">
+
+                <h3>Distribute Funds</h3>
+
+                <form id="adminForm" onsubmit="return validateAdmin()">
+
+                    <label>Beneficiary</label>
+                    <select id="adminBeneficiary">
+                        <option>Select beneficiary</option>
+                        <option>Rahima Begum</option>
+                        <option>Karim Uddin</option>
+                        <option>Salma Khatun</option>
+                    </select>
+                    <span class="error" id="beneficiaryError"></span>
+
+                    <label>Fund Source</label>
+                    <select id="fundSource">
+                        <option>Select fund</option>
+                        <option>Zakat Fund</option>
+                        <option>Sadaqah Fund</option>
+                        <option>General Fund</option>
+                    </select>
+                    <span class="error" id="fundError"></span>
+
+                    <label>Amount (BDT)</label>
+                    <input type="number" id="distAmount" placeholder="Enter amount">
+                    <span class="error" id="amountError"></span>
+
+                    <label>Transaction ID</label>
+                    <input type="text" id="txnId" placeholder="e.g. TXN12345">
+                    <span class="error" id="txnError"></span>
+
+                    <label>Note</label>
+                    <textarea id="distNote" rows="3" placeholder="Short note about this distribution"></textarea>
+                    <span class="error" id="noteError"></span>
+
+                    <button class="btn" type="submit">Distribute</button>
+
+                </form>
+
+                <div id="formMessage"></div>
+
+            </div>
+
+        </div>
+
+        <div class="panel" id="users">
+
+            <h3>Manage Users</h3>
+
+            <table>
+
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                <tr>
+                    <td>Abdul Hakim</td>
+                    <td>Donor</td>
+                    <td>hakim@mail.com</td>
+                    <td>
+                        <span class="badge ok">Active</span>
+                    </td>
+                    <td>
+                        <button class="btn sm outline">Suspend</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Rahima Begum</td>
+                    <td>Beneficiary</td>
+                    <td>rahima@mail.com</td>
+                    <td>
+                        <span class="badge wait">Pending</span>
+                    </td>
+                    <td>
+                        <button class="btn sm outline">View</button>
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <script src="../JS/admin_validation.js"></script>
+</body>
+</html>
